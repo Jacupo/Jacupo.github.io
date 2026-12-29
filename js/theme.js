@@ -1,4 +1,4 @@
-var DEFAULT = 'Navy blue';
+var DEFAULT = 'Plum';
 var SCHEMES = [
   ['Red',            '#d7000f', '#a8000c', '#ff6a00', '#fff5f5', '#ffffff', '#d7000f'],
   ['Burgundy',       '#7a1630', '#5a0f22', '#d98a00', '#fbf3f5', '#ffffff', '#7a1630'],

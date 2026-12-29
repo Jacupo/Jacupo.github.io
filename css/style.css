@@ -1,6 +1,6 @@
 :root {
-  --red: #12356b; --red-dark: #0b2447; --orange: #ff8a00; --tint: #f2f6fc; --on: #ffffff; --red-text: #12356b;
-  --text: #333333; --soft: #888888; --line: #e6e6e6; --bg: #f2f3f5;
+  --red: #7a2a7d; --red-dark: #5b1f5e; --orange: #e89b00; --tint: #faf2fa; --on: #ffffff; --red-text: #7a2a7d;
+  --text: #333333; --soft: #888888; --line: #e6e6e6; --bg: #f4f3f5;
   --lavender: #cfb1fa; --sky: #a9d3f7; --mint: #b7ebca;
   --sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
 }
@@ -36,7 +36,7 @@ ul, ol { list-style: none; }
 .mainnav a:hover { background: var(--red-dark); text-decoration: none; color: var(--on); }
 .mainnav a[aria-current="page"] { background: var(--red-dark); }
 
-.notice { min-width: 0; display: flex; gap: 10px; align-items: baseline; background: #fff8e6; border: 1px solid #ffe2a8; padding: 6px 12px; margin-top: 12px; font-size: 13px; }
+.notice { min-width: 0; display: flex; gap: 10px; align-items: baseline; background: var(--tint); border: 1px solid var(--line); padding: 6px 12px; margin-top: 12px; font-size: 13px; }
 .notice b { flex: none; color: #fff; background: var(--orange); font-size: 12px; padding: 0 6px; border-radius: 2px; }
 .notice span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
@@ -105,7 +105,7 @@ ul, ol { list-style: none; }
 .pubs .title { font-weight: 700; font-size: 15px; }
 .pubs .authors, .pubs .venue { grid-column: 2; font-size: 13px; color: #555; }
 .pubs .venue { font-size: 12px; color: var(--soft); }
-.pubs .venue a { color: #1a5fb4; margin-right: 10px; }
+.pubs .venue a { color: var(--red-text); margin-right: 10px; }
 .me { color: var(--red-text); }
 
 .rows li { display: grid; grid-template-columns: 120px 1fr; gap: 0 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
@@ -113,7 +113,7 @@ ul, ol { list-style: none; }
 .rows .when { font-size: 12px; color: var(--soft); padding-top: 2px; }
 .rows .what { font-weight: 700; }
 .rows .more { grid-column: 2; font-size: 13px; color: #555; }
-.rows .more a, .mod-body p a, .post a { color: #1a5fb4; }
+.rows .more a, .mod-body p a, .post a { color: var(--red-text); }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .card { border: 1px solid var(--line); padding: 10px 12px; }
@@ -223,7 +223,7 @@ code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; background: #
 .doc { background: #fff; border: 1px solid var(--line); margin-top: 10px; padding: 18px 26px 24px; font-size: 14px; line-height: 1.65; }
 .doc h1 { font-size: 20px; margin-bottom: 2px; }
 .doc .docnote { font-size: 13px; color: #666; }
-.doc .docnote a, .doc p a, .doc li a { color: #1e50a2; }
+.doc .docnote a, .doc p a, .doc li a { color: var(--red-text); }
 .doc .showall { margin-left: 10px; }
 .doc h2, .doc h2.year { font-size: 15px; font-weight: 700; margin: 18px 0 6px; padding: 0 0 4px; background: none; border: 0; border-bottom: 1px solid var(--red); color: var(--red-text); }
 .doc p { margin-top: 6px; max-width: 900px; }
@@ -264,3 +264,6 @@ code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; background: #
   .props th { display: block; width: auto; border: 0; padding: 0; background: none; font-size: 12px; color: var(--soft); }
   .soft-go .btn.inline { flex: 1; text-align: center; }
 }
+
+.doc p a, .doc li a, .doc .docnote a, .mod-body p a, .notice a { text-decoration: underline; text-decoration-color: rgba(0, 0, 0, 0.25); text-underline-offset: 2px; }
+.doc p a:hover, .doc li a:hover, .doc .docnote a:hover, .mod-body p a:hover, .notice a:hover { text-decoration-color: currentColor; }
