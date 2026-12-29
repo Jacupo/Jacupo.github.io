@@ -15,7 +15,7 @@ var SCHEMES = [
   ['Navy blue',      '#12356b', '#0b2447', '#ff8a00', '#f2f6fc', '#ffffff', '#12356b'],
   ['Violet',         '#5b3fa8', '#432c80', '#ff6a00', '#f6f2fd', '#ffffff', '#5b3fa8'],
   ['Lavender',       '#cfb1fa', '#b893f2', '#1f9e7f', '#f8f3ff', '#2a1750', '#5b3fa8'],
-  ['Plum',           '#7a2a7d', '#5b1f5e', '#e89b00', '#faf2fa', '#ffffff', '#7a2a7d'],
+  ['Plum',           '#662a7e', '#4c1f5e', '#e89b00', '#f8f2fa', '#ffffff', '#662a7e'],
   ['Magenta',        '#b0186b', '#861251', '#1f6fd0', '#fdf1f7', '#ffffff', '#b0186b'],
   ['Graphite',       '#3a3f47', '#262a30', '#ff6a00', '#f4f5f6', '#ffffff', '#3a3f47'],
   ['Black',          '#1a1a1a', '#000000', '#d7000f', '#f4f4f4', '#ffffff', '#1a1a1a'],
