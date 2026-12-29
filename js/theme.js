@@ -28,6 +28,9 @@ function applyScheme(name) {
   var r = document.documentElement.style;
   r.setProperty('--red', s[1]); r.setProperty('--red-dark', s[2]); r.setProperty('--orange', s[3]);
   r.setProperty('--tint', s[4]); r.setProperty('--on', s[5]); r.setProperty('--red-text', s[6]);
+  var c = [1, 3, 5].map(function (i) { var v = parseInt(s[3].substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+  r.setProperty('--on-accent', 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] > 0.3 ? '#2a1c00' : '#ffffff');
+  var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', s[1]);
   return s[0];
 }
 var current = DEFAULT;
