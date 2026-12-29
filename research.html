@@ -105,7 +105,7 @@
       });
       document.querySelectorAll('.year').forEach(h => { h.hidden = ![...h.nextElementSibling.children].some(li => !li.hidden); });
       const c = document.querySelector('.count');
-      if (c) c.textContent = n + (n === 1 ? ' paper' : ' papers') + (q ? ' for "' + q + '"' : '');
+      if (c) c.textContent = q ? n + (n === 1 ? ' paper' : ' papers') + ' for "' + q + '"' : '';
     }
     tabs.forEach(b => b.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-pressed', x === b)); topic = b.dataset.filter; show(); }));
     if (document.querySelector('.count')) show();
