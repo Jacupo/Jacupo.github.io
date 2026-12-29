@@ -1,7 +1,3 @@
-// Colour schemes of the site. The small blocks at the bottom of each page
-// switch between them; the choice is kept in this browser.
-// To change the scheme that visitors see first, edit DEFAULT.
-// Each scheme: [name, main colour, dark tone, accent for badges, pale tint, text on main, main colour as text]
 var DEFAULT = 'Navy blue';
 var SCHEMES = [
   ['Red',            '#d7000f', '#a8000c', '#ff6a00', '#fff5f5', '#ffffff', '#d7000f'],
@@ -34,7 +30,7 @@ function applyScheme(name) {
 }
 var current = DEFAULT;
 try { current = localStorage.getItem('scheme') || DEFAULT; } catch (e) {}
-current = applyScheme(current);   // runs before the page is drawn, so there is no flash of the default colours
+current = applyScheme(current);
 document.addEventListener('DOMContentLoaded', function () {
   var box = document.getElementById('schemes');
   if (!box) return;

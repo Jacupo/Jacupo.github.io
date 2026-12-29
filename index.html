@@ -181,17 +181,15 @@
       <div><h3>Where I work</h3><ul><li><a href="https://cana.lis-lab.fr/">CANA team, LIS</a></li><li><a href="https://ravikunjwal.com/">Group of Ravi Kunjwal</a></li><li>Aix-Marseille University</li><li>CNRS</li></ul></div>
       <div><h3>Contact</h3><ul><li><a href="#" data-u="jacopo.surace" data-d="gmail.com"><span class="addr">jacopo.surace (at) gmail.com</span></a></li><li>Marseille, France</li></ul></div>
     </div>
-    <div class="wrap legal">Copyright 2026 Jacopo Surace. Last updated: 29 December 2026.
+    <div class="wrap legal">Copyright 2026 Jacopo Surace. Last updated: 29 December 2026. This website was handcrafted first and then coded using Claude.
       <div class="schemes"><span>Colour scheme:</span><div id="schemes"></div><b id="scheme-name"></b></div>
     </div>
   </footer>
   <script>
-    // Tabs: filter the list by topic.
     const tabs = document.querySelectorAll('.tabs button');
     const items = document.querySelectorAll('[data-theme]');
     const q = (new URLSearchParams(location.search).get('q') || '').trim().toLowerCase();
     let topic = 'all';
-    // On the home page the list always shows the latest 4 papers of the chosen topic.
     const limit = document.getElementById('latest') ? 4 : Infinity;
     function show() {
       let n = 0;
@@ -206,6 +204,7 @@
     tabs.forEach(b => b.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-pressed', x === b)); topic = b.dataset.filter; show(); }));
     if (document.querySelector('.count')) show();
     const sa = document.querySelector('.showall'); if (sa && q) sa.hidden = false;
-  </script>
+</script>
+  <script data-goatcounter="https://jacupo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

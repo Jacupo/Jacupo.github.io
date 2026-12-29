@@ -1,14 +1,7 @@
-/* Jacopo Surace, personal website. Experiment: the design language of
-   Chinese web portals. Dense pages, many small modules on a grey
-   background, a red navigation bar, tabs, tags, lists with dates on the
-   right, floating tools on the side. */
-
 :root {
   --red: #12356b; --red-dark: #0b2447; --orange: #ff8a00; --tint: #f2f6fc; --on: #ffffff; --red-text: #12356b;
-  /* main colour, its dark tone, accent for badges, pale tint, text on the main colour, main colour used as text.
-     The colour schemes in js/theme.js overwrite these six values. */
   --text: #333333; --soft: #888888; --line: #e6e6e6; --bg: #f2f3f5;
-  --lavender: #cfb1fa; --sky: #a9d3f7; --mint: #b7ebca;   /* topic tags */
+  --lavender: #cfb1fa; --sky: #a9d3f7; --mint: #b7ebca;
   --sans: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -23,14 +16,12 @@ h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 .wrap { width: min(100% - 20px, 1180px); margin-inline: auto; }
 
-/* 1. thin utility bar */
 .topbar { background: #fafafa; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--soft); }
 .topbar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding-block: 5px; }
 .topbar ul { display: flex; flex-wrap: wrap; }
 .topbar li + li::before { content: "|"; color: #d0d0d0; margin-inline: 8px; }
 .topbar a { color: #666; }
 
-/* 2. masthead: name */
 .masthead { background: #fff; }
 .masthead .wrap { padding-block: 18px; }
 .logo { display: flex; align-items: center; gap: 12px; }
@@ -38,26 +29,23 @@ ul, ol { list-style: none; }
 .logo .seal { width: 46px; height: 46px; border-radius: 8px; background: var(--red); color: var(--on); font-weight: 700; font-size: 20px; display: grid; place-items: center; letter-spacing: 1px; }
 .logo .name { font-size: 26px; font-weight: 700; color: var(--red-text); line-height: 1.1; }
 .logo .slogan { font-size: 12px; color: var(--soft); letter-spacing: 0.5px; }
-/* 3. red navigation bar */
+
 .mainnav { background: var(--red); }
 .mainnav ul { display: flex; flex-wrap: wrap; }
 .mainnav a { display: block; color: var(--on); font-size: 16px; font-weight: 700; padding: 10px 26px; }
 .mainnav a:hover { background: var(--red-dark); text-decoration: none; color: var(--on); }
 .mainnav a[aria-current="page"] { background: var(--red-dark); }
 
-/* notice line */
 .notice { min-width: 0; display: flex; gap: 10px; align-items: baseline; background: #fff8e6; border: 1px solid #ffe2a8; padding: 6px 12px; margin-top: 12px; font-size: 13px; }
 .notice b { flex: none; color: #fff; background: var(--orange); font-size: 12px; padding: 0 6px; border-radius: 2px; }
 .notice span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* layout */
 .grid { display: grid; grid-template-columns: 250px minmax(0, 1fr) 290px; gap: 12px; margin-top: 12px; align-items: start; }
 .col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
 .page { margin-top: 12px; }
 .crumb { font-size: 12px; color: var(--soft); margin-top: 10px; }
 .crumb a { color: #666; }
 
-/* module */
 .mod { background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--red); min-width: 0; }
 .mod-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
 .mod-head h2 { font-size: 16px; font-weight: 700; padding-left: 9px; border-left: 4px solid var(--red); line-height: 1.1; }
@@ -65,19 +53,16 @@ ul, ol { list-style: none; }
 .mod-body { padding: 10px 12px 12px; }
 .mod-body p + p { margin-top: 8px; }
 
-/* tabs */
 .tabs { display: flex; flex-wrap: wrap; gap: 0; }
 .tabs button { font: 13px var(--sans); color: #555; background: none; border: 0; border-bottom: 2px solid transparent; padding: 3px 10px; cursor: pointer; }
 .tabs button:hover { color: var(--red-text); }
 .tabs button[aria-pressed="true"] { color: var(--red-text); font-weight: 700; border-bottom-color: var(--red); }
 
-/* topic tags */
 .tag { display: inline-block; flex: none; font-size: 12px; line-height: 18px; padding: 0 6px; border-radius: 2px; color: #333; background: var(--c, #eee); white-space: nowrap; }
 .t-f { --c: var(--lavender); } .t-i { --c: var(--sky); } .t-m { --c: var(--mint); }
 .badge { display: inline-block; font-size: 11px; line-height: 16px; padding: 0 4px; border-radius: 2px; color: var(--on); background: var(--red); font-weight: 700; }
 .badge.hot { background: var(--orange); }
 
-/* dense news list: tag, title, date on the right */
 .news li { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
 .news li:last-child { border-bottom: 0; }
 .news li[hidden] { display: none; }
@@ -85,14 +70,12 @@ ul, ol { list-style: none; }
 .news .d { flex: none; font-size: 12px; color: var(--soft); }
 .news.plain li::before { content: ""; flex: none; width: 4px; height: 4px; background: #bbb; transform: translateY(-3px); }
 
-/* ranking list */
 .rank li { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
 .rank .n { flex: none; width: 18px; height: 18px; font-size: 12px; font-weight: 700; display: grid; place-items: center; background: #e9e9e9; color: #777; border-radius: 2px; }
 .rank li:nth-child(-n+3) .n { background: var(--red); color: var(--on); }
 .rank .t { flex: 1; }
 .rank .d { font-size: 12px; color: var(--soft); }
 
-/* profile card */
 .profile img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 8%; }
 .profile h1 { font-size: 20px; margin-top: 10px; }
 .profile .role { font-size: 13px; color: #555; margin-top: 2px; }
@@ -102,7 +85,6 @@ ul, ol { list-style: none; }
 .btn.ghost { background: #fff; color: var(--red-text); border: 1px solid var(--red); }
 .btn.ghost:hover { background: var(--tint); color: var(--red-text); }
 
-/* link directory */
 .dir { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .dir a { display: block; text-align: center; font-size: 13px; padding: 5px 4px; background: #f7f7f7; border: 1px solid var(--line); border-radius: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dir a:hover { border-color: var(--red); background: #fff; text-decoration: none; }
@@ -110,12 +92,10 @@ ul, ol { list-style: none; }
 .cloud a { font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 10px; background: #fafafa; }
 .cloud a:hover { border-color: var(--red); text-decoration: none; }
 
-/* three topic boxes */
 .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .topic { border: 1px solid var(--line); border-top: 3px solid var(--c); padding: 8px 10px; font-size: 13px; }
 .topic h3 { font-size: 14px; margin-bottom: 4px; }
 
-/* full publication list (Research page) */
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; }
 .count { font-size: 12px; color: var(--soft); }
 .year { font-size: 13px; font-weight: 700; color: var(--red-text); background: var(--tint); border-left: 4px solid var(--red); padding: 3px 8px; margin: 12px 0 2px; }
@@ -128,7 +108,6 @@ ul, ol { list-style: none; }
 .pubs .venue a { color: #1a5fb4; margin-right: 10px; }
 .me { color: var(--red-text); }
 
-/* tables (CV, talks) */
 .rows li { display: grid; grid-template-columns: 120px 1fr; gap: 0 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
 .rows li:last-child { border-bottom: 0; }
 .rows .when { font-size: 12px; color: var(--soft); padding-top: 2px; }
@@ -136,7 +115,6 @@ ul, ol { list-style: none; }
 .rows .more { grid-column: 2; font-size: 13px; color: #555; }
 .rows .more a, .mod-body p a, .post a { color: #1a5fb4; }
 
-/* cards (code, videos, blog) */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .card { border: 1px solid var(--line); padding: 10px 12px; }
 .card:hover { border-color: var(--red); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); }
@@ -150,12 +128,10 @@ ul, ol { list-style: none; }
 .post .date { font-size: 12px; color: var(--soft); }
 code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; background: #f5f5f5; padding: 0 3px; }
 
-/* floating tools on the right */
 .float { position: fixed; right: 10px; bottom: 80px; display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); z-index: 5; }
 .float a { display: grid; place-items: center; width: 46px; height: 46px; background: #fff; font-size: 12px; line-height: 1.15; text-align: center; color: #666; }
 .float a:hover { background: var(--red); color: var(--on); text-decoration: none; }
 
-/* footer */
 .foot { margin-top: 20px; background: #fff; border-top: 2px solid var(--red); font-size: 12px; color: var(--soft); }
 .foot .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-block: 16px; }
 .foot h3 { font-size: 13px; color: var(--text); margin-bottom: 4px; }
@@ -183,7 +159,6 @@ code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; background: #
 }
 @media (max-width: 680px) { .mod-head { flex-wrap: wrap; } .mod-head h2 { margin-right: auto; } }
 
-/* "My path": map with the route, and the list of stops with flags */
 .pathmap { margin: 0 0 12px; }
 .pathmap svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .pathmap .sea { fill: #f4f8fc; }
@@ -199,7 +174,7 @@ code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; background: #
 .stoplist .d, .stoplist .r { grid-column: 1 / -1; color: var(--soft); }
 .stoplist .r { color: #555; }
 @media (max-width: 680px) { .stoplist { grid-template-columns: 1fr; } .stoplist li { grid-template-columns: auto auto auto 1fr; } .stoplist .d { grid-column: auto; text-align: right; } }
-/* stops: number and flag on the first line, then city, years, role */
+
 .stoplist li { display: block; }
 .stoplist .n { display: inline-grid; vertical-align: middle; margin-right: 5px; }
 .stoplist .flag { vertical-align: middle; }
@@ -211,7 +186,6 @@ code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; background: #
   .stoplist .r { grid-column: 1 / -1; }
 }
 
-/* colour scheme picker in the footer: very small blocks */
 .schemes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; margin-top: 8px; }
 .schemes span { margin-right: 4px; }
 .schemes #schemes { display: flex; flex-wrap: wrap; gap: 3px; }
@@ -219,7 +193,7 @@ code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; background: #
 .schemes button:hover { transform: scale(1.5); }
 .schemes button[aria-pressed="true"] { outline: 2px solid #333; outline-offset: 1px; }
 .schemes b { margin-left: 6px; color: var(--text); font-weight: 400; }
-/* phones: no floating tools (they cover text and the colour blocks), larger tap areas */
+
 @media (max-width: 680px) {
   .float { display: none; }
   .mod-head .more { padding: 6px 0 6px 12px; }
@@ -231,7 +205,6 @@ code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; background: #
   .foot a, .topbar a { display: inline-block; padding-block: 3px; }
 }
 
-/* video previews */
 .thumb { display: block; margin: -10px -12px 10px; background: #000; }
 .thumb img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
 .card:has(.thumb) { display: flex; flex-direction: column; }
@@ -239,7 +212,6 @@ code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; background: #
 .card:has(.thumb) .tag, .card:has(.thumb) .badge { align-self: flex-start; }
 .card:has(.thumb) .badge { margin-top: 4px; }
 
-/* personal statement on the home page */
 .statement { font-size: 15px; line-height: 1.75; }
 
 @media (max-width: 680px) { .tabs button { padding: 7px 10px; } }
@@ -248,7 +220,6 @@ code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; background: #
 .pathmap { margin: 0; }
 .bio { margin-top: 10px; }
 
-/* ============ inner pages: one plain block, as a hand-written CV ============ */
 .doc { background: #fff; border: 1px solid var(--line); margin-top: 10px; padding: 18px 26px 24px; font-size: 14px; line-height: 1.65; }
 .doc h1 { font-size: 20px; margin-bottom: 2px; }
 .doc .docnote { font-size: 13px; color: #666; }
@@ -276,9 +247,8 @@ code { font-family: Consolas, Menlo, monospace; font-size: 0.92em; background: #
   .refs .n { width: 30px; }
 }
 
-/* the floating tools need free space on the right of the page */
 @media (max-width: 1300px) { .float { display: none; } }
-/* phones: each table row becomes a small block, one piece of information per line */
+
 @media (max-width: 680px) {
   .tbl, .tbl tbody { display: block; }
   .tbl thead { display: none; }
